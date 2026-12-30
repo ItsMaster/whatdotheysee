@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy{% endblock %}
+{% block description %}How WhatDoTheySee Lite uses search terms, optional contact fields and cookies.{% endblock %}
+{% block content %}
+<a href="/">← Back to Discovery</a>
+<h1 id="privacy">Privacy policy</h1>
+<p>WhatDoTheySee Lite searches public business listings. The <a href="/sample">sample report</a> uses fictional data and makes no live searches.</p>
+<h2>Searches and contact details</h2>
+<p>We send your business name and chosen location to the enabled search engines, Google through SerpApi and Brave Search. If you opt into AI checks, the providers listed on the form also receive the name and location.</p>
+<p>Our server compares the website, phone and email fields with returned results. We don’t send those fields to the search or AI services. Following a Google link shares its query with Google, including the website when shown in the link.</p>
+<h2>Storage and limits</h2>
+<p>Google queries and results may be cached for one hour. We remove expired entries when caching new results. Lite has no saved search history. Hosting and search providers may keep logs under their own policies.</p>
+<p>A signed cookie protects form submissions and, for live search, identifies your browser for up to 30 days. We store keyed identifiers for your browser and IP address to enforce five searches per browser and per network in a rolling 24-hour window. Older entries are cleared on later searches. Your theme preference stays in your browser.</p>
+{% if contact %}<p>For privacy requests, email <a href="mailto:{{ contact }}">{{ contact }}</a>.</p>{% endif %}
+{% endblock %}

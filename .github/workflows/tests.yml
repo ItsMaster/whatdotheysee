@@ -1,0 +1,27 @@
+# OpenAI Codex configured the Lite test workflow.
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: localtest
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v6
+        env:
+          GIT_DEFAULT_HASH: sha256
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv --python 3.12
+      - run: uv pip install -r requirements.txt
+      - run: uv run --no-project python -m unittest -v
+        env:
+          TEST_POSTGRES_URL: postgresql://postgres:localtest@127.0.0.1:5432/postgres

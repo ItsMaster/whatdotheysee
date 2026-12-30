@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Business Search Rankings &amp; AI Citations{% endblock %}
+{% block description %}Compare your website with other results for your business name on Google and Brave. Explore AI citations without signing in.{% endblock %}
+{% block content %}
+<div class="heading">
+  <div>
+    <h1>Where does your business rank?</h1>
+    <p>Compare your website’s position on Google and Brave. See which sites AI answers cite.</p>
+  </div>
+  <a class="action" href="/sample">Explore a sample report →</a>
+</div>
+{% if not engines %}
+  <p class="notice">Live rankings are unavailable. You can still create Google search links or explore the sample report.</p>
+{% endif %}
+<form method="post" action="/#results">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field-pair">
+  <label>Business name
+    <input type="text" name="term" maxlength="80" placeholder="Enter a business name" value="{{ term }}" required>
+  </label>
+  <label>Business website <small>(required)</small>
+    <input name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none"
+           placeholder="example.com" maxlength="500" required value="{{ request.form.get('website', '') }}">
+  </label>
+  </div>
+  {% if engines %}
+  <p><small>We’ll highlight this site in the results without adding it to your search.</small></p>
+  <div class="field-pair">
+    <label>Phone number <small>(optional)</small>
+      <input type="tel" name="phone" autocomplete="tel" maxlength="32" value="{{ request.form.get('phone', '') }}">
+    </label>
+    <label>Email address <small>(optional)</small>
+      <input type="email" name="email" autocomplete="email" maxlength="254" value="{{ request.form.get('email', '') }}">
+    </label>
+  </div>
+  <p><small>We check these fields against result titles and descriptions without sending them to search or AI providers.</small></p>
+  {% endif %}
+  <div class="field-pair">
+    <label>Country <small>(optional)</small>
+      <select id="country" name="country">
+        <option value="">All countries</option>
+        {% for code, place in locations.items() %}
+          <option value="{{ code }}" {% if request.form.get('country') == code %}selected{% endif %}>{{ place.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>State or province <small>(optional)</small>
+      <select id="state" name="state" disabled data-selected="{{ request.form.get('state', '') }}">
+        <option value="">Choose a country first</option>
+      </select>
+    </label>
+  </div>
+  <script src="/static/location.js" defer></script>
+  {% if providers %}
+    <label><input type="checkbox" name="ai"> Check AI citations with {{ providers|join(' and ') }}</label>
+    <p><small>Shares your business name and location with these AI providers.</small></p>
+  {% endif %}
+  <button>{{ "Search business" if engines else "Create Google search links" }}</button>
+  {% if engines %}<p><small>{{ engines|join(" and ") }} · Five searches per browser and network every 24 hours</small></p>{% endif %}
+</form>
+<div id="results">
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if failures %}<p role="alert">{{ failures|join(" and ") }} unavailable. Failed searches are excluded.</p>{% endif %}
+{% if groups %}
+  <h2>{{ term }}{% if region %} · {{ region }}{% endif %}</h2>
+  {% include "sites.html" %}
+  <div class="engine-results">
+  {% for group in groups %}
+  <div>
+  <h2>{{ group.engine }} organic results</h2>
+  {% if group.results and not group.matches and (request.form.get('phone') or request.form.get('email')) %}
+    <p>No matching contact details in the returned titles or descriptions.</p>
+  {% endif %}
+  {% for url, rank, title, snippet in group.results %}
+    <article>
+      <strong>#{{ rank }} <a href="{{ url }}" rel="noreferrer">{{ title }}</a></strong>
+      <p>{{ snippet }}</p>
+      {% if group.matches.get(url) %}<mark>{{ group.matches[url]|join(' · ') }}</mark>{% endif %}
+      <small>{{ url }}</small>
+    </article>
+  {% else %}
+    <p>No organic results found. Try a different name or a broader area.</p>
+  {% endfor %}
+  </div>
+  {% endfor %}
+  </div>
+{% endif %}
+{% if site_url %}
+  <h2>Check on Google</h2>
+  {% if google_url %}<p><a href="{{ google_url }}" target="_blank" rel="noreferrer">Search for {{ term }}{% if region %} in {{ region }}{% endif %} ↗</a></p>{% endif %}
+  <p><a href="{{ site_url }}" target="_blank" rel="noreferrer">Search only {{ website }} for {{ term }} ↗</a></p>
+{% endif %}
+</div>
+{% endblock %}

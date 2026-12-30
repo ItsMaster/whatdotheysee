@@ -1,0 +1,78 @@
+{% macro rank_strip(rank) %}
+  <div class="rank-strip" aria-hidden="true">
+    {% for n in range(1, 11) %}
+      <span{% if rank == n %} class="placed"{% endif %}>{{ n }}</span>
+    {% endfor %}
+  </div>
+{% endmacro %}
+{% macro result_url(url) %}{% if request.endpoint == 'sample' %}{{ url }}{% else %}<a href="{{ url }}" rel="noreferrer">{{ url }}</a>{% endif %}{% endmacro %}
+{% macro coverage(value, total, label, tone) %}
+  <div class="coverage">
+    <strong class="ring {{ tone }}" style="--share: {{ 100 * value / total }}%">{{ value }}/{{ total }}</strong>
+    <small>{{ label }}</small>
+  </div>
+{% endmacro %}
+{% macro bar(value, total, tone) %}
+  <span class="bar {{ tone }}">
+    {% if total %}
+      <span>{{ value }}/{{ total }}</span>
+      <i aria-hidden="true" style="--share: {{ 100 * value / total }}%"></i>
+    {% else %}—{% endif %}
+  </span>
+{% endmacro %}
+<h2>Site comparison</h2>
+{% set target = insights.target %}
+<div class="target-site site-overview">
+  <div>
+    <strong>{{ insights.website }}</strong>
+    {% for group in groups %}
+      <p>{{ group.engine }} · {{ '#' ~ group.rank if group.rank else 'No matching page in the returned top 10' }}</p>
+      {{ rank_strip(group.rank) }}
+    {% endfor %}
+  </div>
+  <div>
+    <div class="rings">
+      {{ coverage(target.top if target else 0, insights.total, "Top 3", "top") }}
+      {{ coverage(target.hits if target else 0, insights.total, "Top 10", "hits") }}
+      {% if insights.answers %}
+        {{ coverage(target.cited if target else 0, insights.answers, "AI citations", "cites") }}
+      {% endif %}
+    </div>
+    <p>{% if target and target.best %}Best rank #{{ target.best }} · Top 10 in {{ target.hits }}/{{ insights.total }} searches{% endif %}</p>
+    {% if insights.answers %}<small>Cited in {{ target.cited if target else 0 }}/{{ insights.answers }} AI answer{{ 's' if insights.answers != 1 }}</small>{% endif %}
+  </div>
+</div>
+<p>{{ insights.sites|length }} site{{ 's' if insights.sites|length != 1 }} across {{ insights.total }} completed search{{ 'es' if insights.total != 1 }}.
+  {% if insights.answers %}{{ insights.answers }} AI answer{{ 's' if insights.answers != 1 }} checked.
+  {% else %}No AI answers recorded.{% endif %}
+</p>
+{% if insights.failures %}<p role="alert">AI requests unavailable · {{ insights.failures }} excluded from citation counts.</p>{% endif %}
+{% if insights.sites %}
+  <p><small>Sorted by top 10 appearances, then best organic rank. Each site counts once per search. Expand a site to see its pages.</small></p>
+  <div class="site-list">
+    <div class="site-row"><strong>Site</strong><span>Best</span><span>Top 3</span><span>Top 10</span><span>AI cites</span></div>
+    {% for site in insights.sites %}
+      <details{% if site.host == insights.website %} open class="target-site"{% endif %}>
+        <summary class="site-row">
+          <span>{{ site.host }}</span>
+          <span>{{ '#' ~ site.best if site.best else '—' }}</span>
+          {{ bar(site.top, insights.total, "top") }}
+          {{ bar(site.hits, insights.total, "hits") }}
+          {{ bar(site.cited, insights.answers, "cites") }}
+        </summary>
+        {% for match in site.matches %}
+          <article>
+            <strong>{{ match.term }}</strong>
+            {% for rank, url in match.positions %}
+              <p>#{{ rank }} {{ result_url(url) }}</p>
+            {% endfor %}
+            {% for url in match.urls %}
+              <p>{{ result_url(url) }}</p>
+            {% endfor %}
+          </article>
+        {% endfor %}
+      </details>
+    {% endfor %}
+  </div>
+  <p><small>AI cites shows how many checked answers linked to each site. These figures measure visibility in this sample. Visits and audience size are unknown.</small></p>
+{% endif %}

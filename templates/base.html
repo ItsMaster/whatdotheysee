@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Business Search Rankings{% endblock %} | WhatDoTheySee Lite</title>
+  <meta name="description" content="{% block description %}Compare your business website with other search results and check AI citations.{% endblock %}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/static/favicon.svg?v=2">
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark")
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/squirrel.js" defer></script>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<header>
+  <a href="/"><strong>WhatDoTheySee</strong> <span class="lite">Lite</span></a>
+  <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+      <mask id="crescent" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+        <rect width="32" height="32" fill="white"/>
+        <circle class="eclipse" cx="21" cy="11" r="9.5" fill="black"/>
+      </mask>
+      <circle class="sun" cx="16" cy="16" r="11" mask="url(#crescent)"/>
+      <path class="rays" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"
+            d="M16 2v3m0 22v3M2 16h3m22 0h3M6 6l2.2 2.2m15.6 15.6L26 26M6 26l2.2-2.2M23.8 8.2L26 6"/>
+      <path class="stars" d="M22 3l1.2 3.8L27 8l-3.8 1.2L22 13l-1.2-3.8L17 8l3.8-1.2ZM27 13l.8 2.2L30 16l-2.2.8L27 19l-.8-2.2L24 16l2.2-.8Z"/>
+    </svg>
+  </button>
+  <script>
+    const themeButton = document.getElementById("theme")
+    function updateThemeButton() {
+      const dark = document.documentElement.classList.contains("dark")
+      themeButton.setAttribute("aria-pressed", dark)
+      themeButton.title = dark ? "Switch to light mode" : "Switch to dark mode"
+    }
+    updateThemeButton()
+    themeButton.addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark")
+      updateThemeButton()
+      try { localStorage.setItem("theme", dark ? "dark" : "light") } catch {}
+    })
+  </script>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<div class="page-links">
+  <a href="/sample">Sample report</a>
+  <a href="/privacy">Privacy policy</a>
+</div>
+<div class="grove">
+  <svg class="perch" viewBox="-115 0 337 144" aria-hidden="true">
+    <path fill="#68402c" d="M-115 137L-72 132L-46 134L-23 130L19 132L64 128L118 132L161 140L222 146V161L167 151L124 142L90 140L58 136L-23 139L-61 137Z"/>
+    <path fill="#987050" d="M-96 135L-72 132L-46 134L-23 130L19 132L-12 135L-22 134L-43 137ZM123 134L173 142L222 147V152L202 148L192 150Z"/>
+    <g fill="none" stroke="#64402d" stroke-linecap="round">
+      <path stroke-width="2.2" d="M17 134L-5 120L-14 104L-25 98L-34 78M-33 136L-49 151L-75 156M221 148L200 126L194 101L181 89"/>
+      <path stroke-width="1.1" d="M-26 97L-41 89L-50 71M-45 81L-58 77L-62 70M-33 81L-31 70L-36 62M-15 104L-14 86L-19 78M-14 90L-8 83M-6 120L-25 114L-33 116M-62 154L-77 149L-85 151M-74 156L-88 165M201 127L182 115L173 114M194 101L194 87L188 77M181 89L175 81M206 132L211 116L209 107M210 118L216 111"/>
+    </g>
+  </svg>
+  {% include "poses.svg" %}
+  {% for i in range(3) %}
+    <button class="nut" type="button" aria-label="Toss walnut {{ i + 1 }}" title="Drag and toss, or click to throw">
+      <svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#walnut"/></svg>
+    </button>
+  {% endfor %}
+</div>
+</body>
+</html>

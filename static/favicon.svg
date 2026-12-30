@@ -1,0 +1,16 @@
+<!-- OpenAI Codex generated this asset for WhatDoTheySee. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>WhatDoTheySee</title>
+  <g stroke="#59271c" stroke-width="3" stroke-linejoin="round">
+    <path fill="#ed7935" d="M35 55C69 57 69 23 53 18C42 14 37 9 41 2C24 6 23 24 37 31C46 36 43 42 34 42Z"/>
+    <path fill="#ef853c" d="M12 59Q10 54 19 52L17 40Q6 39 2 31L10 21Q13 17 18 16L18 6Q28 9 29 21L33 30Q54 40 41 55L44 59Z"/>
+  </g>
+  <path fill="#ffcb80" d="M38 5Q29 18 48 24Q33 23 32 15Q32 9 38 5Z"/>
+  <path fill="#ae3f1f" d="M45 28Q62 36 46 50Q48 40 36 33Q52 40 45 28Z"/>
+  <path fill="#fff0cd" d="M5 32Q11 27 16 31Q24 35 29 29Q22 38 31 45Q28 52 29 57H15Q16 54 22 54L18 39Q9 38 5 32Z"/>
+  <path fill="#622318" d="M21 11Q26 14 26 20L21 17Z"/>
+  <circle cx="15" cy="24" r="3.6" fill="#361d18"/>
+  <circle cx="16" cy="23" r="1.1" fill="#fff"/>
+  <circle cx="4" cy="31" r="3" fill="#361d18"/>
+  <path fill="none" stroke="#913715" stroke-width="3" stroke-linecap="round" d="M39 42Q25 35 32 54H26"/>
+</svg>
