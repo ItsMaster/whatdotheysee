@@ -14,19 +14,6 @@ Explore the fictional sample report without using your allowance of five live se
 
 When someone searches for a business by name, the first result could be a directory, a local guide or the business’s own website. An AI answer might cite a different source altogether. WhatDoTheySee Lite puts those results side by side in a single report. You can open the hosted app and explore it without creating an account.
 
-## Reading a report
-
-Start with the fictional studio in the [sample report](https://whatdotheysee.vercel.app/sample). A directory outranks the studio on Google, while a local guide takes the first spot on Brave.
-
-| Search engine | First result | Studio homepage | Studio portfolio |
-| --- | --- | --- | --- |
-| Google | Directory | 2nd | 4th |
-| Brave | Local guide | Outside the sample results | 4th |
-
-The studio has three links across the two lists. How many times should it count toward the top ten? I chose to count each search engine once per website for each threshold. That gives the studio **one top-three appearance** and **two top-ten appearances**. You can expand the website to see which individual pages earned those positions.
-
-The sample also shows why citations deserve a separate comparison. The fictional OpenAI answer cites the studio and the guide. The Perplexity answer cites the directory. If I ran the studio, I’d check whether the directory had the right contact details, even though my own website already ranked second on Google.
-
 ## Checking a business
 
 1. Enter the business name and its website. The name tells the app what to search for, and the website identifies which results belong to the business.
@@ -44,9 +31,9 @@ I built the application with Python, Flask and PostgreSQL. Flask handles the sea
 
 I kept the search logic separate from the Flask routes so the sample report and live searches could use the same comparison function. That also makes it possible to test ranking rules with fixed results, even when external services are unavailable.
 
-PostgreSQL stores usage records and cached Google results in separate tables. The usage records support the 24-hour limit. Google results can be reused for one hour, reducing repeat requests to SerpApi. This also means a second search may show the same Google results even if the live rankings have changed.
+PostgreSQL stores usage records and cached Google results in separate tables. The usage records support the 24-hour limit.
 
-## Project files (Public ofc)
+## Project files
 
 | Path | Purpose |
 | --- | --- |
