@@ -1,4 +1,7 @@
-[Try the app](https://whatdotheysee.vercel.app/) · [Explore the sample report](https://whatdotheysee.vercel.app/sample)
+# WhatDoTheySee
+[Try the app](https://whatdotheysee.vercel.app/)
+
+Video Demo: https://youtu.be/kSVFwNsB480
 
 <img width="1833" height="975" alt="image" src="https://github.com/user-attachments/assets/8e73180d-6429-4369-9b11-36face77ea63" />
 
