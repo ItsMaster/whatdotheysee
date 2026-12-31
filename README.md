@@ -1,8 +1,6 @@
 # WhatDoTheySee
 [Try the app](https://whatdotheysee.vercel.app/)
 
-Video Demo: https://youtu.be/kSVFwNsB480
-
 <img width="1833" height="975" alt="image" src="https://github.com/user-attachments/assets/8e73180d-6429-4369-9b11-36face77ea63" />
 
 Enter a business name and website to check where the site appears on Google and Brave. Narrow the search by country or state, check whether contact details appear in results, and compare AI citations when available.
